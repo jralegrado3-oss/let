@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Riza</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #ff3158;
+    --pink: #ff8fa3;
+    --gold: #ffd477;
+    --dark: #170711;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #521329, #170711 75%);
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* BACKGROUND */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff5478;
+    animation: floatUp linear forwards;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px white;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1.8); }
+}
+
+/* INTRO */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 18px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    font-size: 65px;
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 0 20px #ff3158);
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.18); }
+}
+
+.subtitle {
+    color: #ffc2cf;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 95px);
+    color: #ffd477;
+    text-shadow: 0 0 20px #ff3158;
+    margin: 12px 0;
+}
+
+.description {
+    max-width: 480px;
+    color: #f7c9d5;
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 12px auto 25px;
+}
+
+.main-btn {
+    padding: 14px 32px;
+    border: 1px solid #ffd477;
+    border-radius: 50px;
+    background: linear-gradient(120deg, #ff3158, #b51d4c);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 0 20px #ff315866;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 35px #ff3158;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 280px;
+    height: 180px;
+    position: relative;
+    margin: 50px auto;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(0 15px 25px #0008);
+}
+
+.env-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb5c2, #ff3158);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.env-body::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 110px solid #e92b54;
+    z-index: 3;
+}
+
+.env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #ff819b;
+    transform-origin: top;
+    transition: transform .9s;
+    z-index: 4;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+}
+
+.seal {
+    position: absolute;
+    top: 65px;
+    left: 115px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #ffd477;
+    color: #a51d43;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    z-index: 5;
+    transition: .4s;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.env-hint {
+    color: #ffd477;
+    font-size: 13px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
+}
+
+/* LETTER */
+
+.letter-container {
+    width: min(650px, 95%);
+    margin: 20px auto;
+    padding: 35px 30px;
+    background: linear-gradient(145deg, #fff4e9, #ffe0e5);
+    color: #542033;
+    border-radius: 12px;
+    box-shadow: 0 0 45px #ff315855;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+.letter-container::before {
+    content: "♥";
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    font-size: 100px;
+    opacity: .07;
+}
+
+.letter-container h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #c3224c;
+    margin-bottom: 15px;
+}
+
+.letter-container p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    color: #c3224c;
+    font-size: 35px;
+    margin-top: 20px;
+}
+
+.letter-footer {
+    text-align: center;
+    color: #c3224c;
+    margin-top: 20px;
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 100px;
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 0 25px #ff3158);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.final-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 75px);
+    color: #ffd477;
+    text-shadow: 0 0 25px #ff3158;
+}
+
+.music-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: 1px solid #ff8fa3;
+    background: #511329;
+    color: white;
+}
+
+.back-btn {
+    background: transparent;
+    border: 1px solid #ffd477;
+    color: #ffd477;
+    padding: 10px 22px;
+    border-radius: 30px;
+    margin-top: 20px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    .letter-container {
+        padding: 25px 20px;
+    }
+
+    .letter-container h2 {
+        font-size: 40px;
+    }
+
+    .letter-container p {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+    Music: OFF
+</button>
+
+<audio id="music" loop>
+    <!-- Add your own MP3 file here -->
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO SCREEN -->
+
+<section class="screen active" id="intro">
+
+    <div class="logo">♥</div>
+
+    <div class="subtitle">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
+
+    <h1>For My Riza</h1>
+
+    <p class="description">
+        I made something special for you.
+        Every word comes from my heart.
+        I hope this little surprise makes you smile.
+    </p>
+
+    <button class="main-btn" onclick="goToEnvelope()">
+        Open Your Surprise
+    </button>
+
+</section>
+
+<!-- ENVELOPE SCREEN -->
+
+<section class="screen" id="envelopeScreen">
+
+    <div class="subtitle">SOMETHING FROM MY HEART</div>
+
+    <h1>A Letter For You</h1>
+
+    <p class="description">
+        There's something I've been wanting to tell you.
+        Tap the envelope to discover it.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="seal">♥</div>
+    </div>
+
+    <div class="env-hint">TAP TO OPEN YOUR LETTER</div>
+
+    <button class="back-btn" onclick="showScreen('intro')">
+        Back
+    </button>
+
+</section>
+
+<!-- LETTER SCREEN -->
+
+<section class="screen" id="letterScreen">
+
+    <div class="letter-container">
+
+        <h2>My Dearest Riza,</h2>
+
+        <div id="letterText">
+
+        <p>
+        I don't know where to begin because sometimes words are
+        not enough to express how much you mean to me.
+        But today, I want to remind you how special you are
+        and how grateful I am to have you in my life.
+        </p>
+
+        <p>
+        You are one of the most beautiful things that has ever
+        happened to me. Your smile, your laughter, and even
+        the simplest things you do make my days brighter.
+        You make my ordinary days feel extraordinary just
+        by being part of them.
+        </p>
+
+        <p>
+        I know our relationship will not always be perfect.
+        There will be misunderstandings, arguments, and
+        difficult days. But I want you to know that I am
+        willing to understand you, listen to you, and grow
+        with you. I want a love that chooses to stay even
+        when things get difficult.
+        </p>
+
+        <p>
+        I'm sorry for the times I've made you feel sad,
+        misunderstood, or unappreciated. I still have a lot
+        to learn, but I promise to keep trying to become
+        a better person and a better boyfriend for you.
+        </p>
+
+        <p>
+        I don't need a perfect relationship. I just want
+        something real with you. I want to create memories,
+        laugh over silly things, support each other's dreams,
+        and face life's challenges together.
+        </p>
+
+        <p>
+        Remember this: You are loved, you are appreciated,
+        and you are worth every effort.
+        </p>
+
+        <p>
+        Thank you for being my Riza. Thank you for coming
+        into my life and giving me reasons to smile.
+        I hope that as time passes, we continue to choose
+        each other and love each other even more.
+        </p>
+
+        <p>
+        I may not be the perfect boyfriend, but my feelings
+        for you are genuine. And if I could choose someone
+        to share my days, dreams, and future with,
+        I would still choose you.
+        </p>
+
+        <div class="signature">
+            Forever yours,
+        </div>
+
+        <p><strong>Your Boyfriend</strong></p>
+
+        </div>
+
+        <div class="letter-footer">
+            Made with love ♥
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="showFinal()">
+        One Last Thing...
+    </button>
+
+    <button class="back-btn" onclick="showScreen('envelopeScreen')">
+        Back to Envelope
+    </button>
+
+</section>
+
+<!-- FINAL SCREEN -->
+
+<section class="screen" id="finalScreen">
+
+    <div class="final-heart">♥</div>
+
+    <div class="subtitle">MY ONE AND ONLY</div>
+
+    <div class="final-message">I Love You, Riza!</div>
+
+    <p class="description">
+        No matter how many times I get to choose,
+        my heart will always find its way back to you.
+        Thank you for being my happiness.
+    </p>
+
+    <h2 style="color:#ffd477; margin:15px;">
+        Always and Forever.
+    </h2>
+
+    <button class="main-btn" onclick="celebrate()">
+        Send More Love ♥
+    </button>
+
+    <button class="back-btn" onclick="showScreen('letterScreen')">
+        Back to My Letter
+    </button>
+
+</section>
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+function goToEnvelope() {
+    showScreen('envelopeScreen');
+    celebrate();
+}
+
+// OPEN ENVELOPE
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById('envelope').classList.add('open');
+
+    setTimeout(() => {
+        showScreen('letterScreen');
+        celebrate();
+    }, 1000);
+}
+
+// FINAL SCREEN
+
+function showFinal() {
+    showScreen('finalScreen');
+    celebrate();
+}
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+    heart.innerHTML = Math.random() > .5 ? '♥' : '♡';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+    heart.style.animationDuration = (5 + Math.random() * 6) + 's';
+
+    document.getElementById('particles').appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 400);
+
+// BACKGROUND SPARKLES
+
+for (let i = 0; i < 35; i++) {
+    const sparkle = document.createElement('div');
+
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.top = Math.random() * 100 + 'vh';
+    sparkle.style.animationDelay = Math.random() * 3 + 's';
+
+    document.body.appendChild(sparkle);
+}
+
+// CONFETTI CELEBRATION
+
+function celebrate() {
+    const symbols = ['♥', '♡', '✦', '❤', '✧'];
+
+    for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+
+        piece.className = 'confetti';
+        piece.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.color = ['#ff3158', '#ffd477', '#ff8fa3', '#ffffff'][Math.floor(Math.random() * 4)];
+        piece.style.fontSize = (15 + Math.random() * 20) + 'px';
+        piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+    }
+}
+
+// MOUSE HEART EFFECT
+
+document.addEventListener('mousemove', (e) => {
+    if (Math.random() > .94) {
+        const heart = document.createElement('div');
+
+        heart.innerHTML = '♥';
+        heart.style.position = 'fixed';
+        heart.style.left = e.clientX + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.style.color = '#ff5478';
+        heart.style.fontSize = '16px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '30';
+        heart.style.transition = '1s';
+
+        document.body.appendChild(heart);
+
+        requestAnimationFrame(() => {
+            heart.style.transform = 'translateY(-35px) scale(0)';
+            heart.style.opacity = '0';
+        });
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+});
+
+// MUSIC
+
+let musicPlaying = false;
+
+function toggleMusic() {
+    const music = document.getElementById('music');
+    const btn = document.getElementById('musicBtn');
+
+    if (!musicPlaying) {
+        music.play().then(() => {
+            musicPlaying = true;
+            btn.textContent = 'Music: ON';
+        }).catch(() => {
+            alert('Add your music.mp3 file to the same folder as index.html.');
+        });
+    } else {
+        music.pause();
+        musicPlaying = false;
+        btn.textContent = 'Music: OFF';
+    }
+}
+
+</script>
+
+</body>
+</html>
